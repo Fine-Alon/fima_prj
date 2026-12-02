@@ -24,10 +24,10 @@ import {
 
 // --- CONTACT LINKS ---
 const WHATSAPP_URL =
-  "https://wa.me/972552924282?text=Hello%20Efim,%20I%20would%20like%20to%20request%20a%20confidential%20consultation.";
+  "https://wa.me/972552697770?text=Hello%20Efim,%20I%20would%20like%20to%20request%20a%20confidential%20consultation.";
 const EMAIL_ADDRESS = "mailto:contact@globalwealthcompliance.com";
 const TELEGRAM_URL =
-  "https://t.me/tir9999999?text=Hello%20Efim,%20I%20would%20like%20to%20request%20a%20confidential%20consultation.";
+  "https://t.me/+972552697770?text=Hello%20Efim,%20I%20would%20like%20to%20request%20a%20confidential%20consultation.";
 
 const STATS = [
   {
@@ -672,6 +672,9 @@ export default function WealthComplianceLanding() {
                   <span>Email</span>
                 </a>
               </div>
+              <p className="mt-3 text-xs text-slate-400 tracking-wide">
+                Strictly confidential. No obligation. Response within 24 hours.
+              </p>
             </div>
 
             {/* Right Column: Efim's Portrait */}
