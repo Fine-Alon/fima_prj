@@ -410,6 +410,8 @@ export default function WealthComplianceLanding() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     contact: "",
@@ -423,9 +425,36 @@ export default function WealthComplianceLanding() {
       ? CASES
       : CASES.filter((c) => c.category === activeCategory);
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitted(true);
+    setIsSubmitting(true);
+    setFormError(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        throw new Error("Submit failed");
+      }
+
+      setFormSubmitted(true);
+      setFormData({
+        name: "",
+        contact: "",
+        topic: "Source of Wealth Audit",
+        message: "",
+      });
+    } catch {
+      setFormError(
+        "Unable to send right now. Please contact Efim directly via WhatsApp, Telegram, or Email."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -1420,11 +1449,20 @@ export default function WealthComplianceLanding() {
                       />
                     </div>
 
+                    {formError && (
+                      <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
+                        {formError}
+                      </div>
+                    )}
+
                     <button
                       type="submit"
-                      className="w-full py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-base transition-all shadow-lg shadow-amber-500/25"
+                      disabled={isSubmitting}
+                      className="w-full py-4 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 disabled:cursor-not-allowed text-slate-950 font-bold text-base transition-all shadow-lg shadow-amber-500/25"
                     >
-                      Request a Confidential Consultation
+                      {isSubmitting
+                        ? "Sending Confidential Inquiry..."
+                        : "Request a Confidential Consultation"}
                     </button>
 
                     <p className="text-xs text-slate-500 text-center">
